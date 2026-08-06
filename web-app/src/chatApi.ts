@@ -1,0 +1,3 @@
+const base=import.meta.env.VITE_API_URL||'http://127.0.0.1:5180/api'
+async function call<T>(path:string,init:RequestInit={}):Promise<T>{const token=sessionStorage.getItem('delta-token');const r=await fetch(base+path,{...init,headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,...init.headers}});if(!r.ok){const x=await r.json().catch(()=>({detail:'请求失败'}));throw new Error(x.detail||'请求失败')}return r.json()}
+export const chatApi={recipients:()=>call<any[]>('/chat-recipients'),createConversation:(input:{name:string;type:string})=>call<any>('/conversations',{method:'POST',body:JSON.stringify(input)})}

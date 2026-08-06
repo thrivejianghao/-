@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delta Ops - 电竞陪玩运营平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><div><strong>DELTA OPS</strong><small>陪玩运营平台</small></div></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i><span>工作台</span></button>
+        <button class="nav-item" data-page="orders"><i data-lucide="clipboard-list"></i><span>订单管理</span><em>12</em></button>
+        <button class="nav-item" data-page="pool"><i data-lucide="radio-tower"></i><span>抢单池</span></button>
+        <button class="nav-item" data-page="players"><i data-lucide="users"></i><span>打手管理</span></button>
+        <button class="nav-item" data-page="chat"><i data-lucide="messages-square"></i><span>聊天工作台</span><b></b></button>
+        <div class="nav-label">经营与风控</div>
+        <button class="nav-item" data-page="finance"><i data-lucide="wallet-cards"></i><span>财务管理</span></button>
+        <button class="nav-item" data-page="quality"><i data-lucide="shield-check"></i><span>投诉质检</span></button>
+        <button class="nav-item" data-page="analytics"><i data-lucide="chart-no-axes-combined"></i><span>数据分析</span></button>
+        <div class="nav-label">系统</div>
+        <button class="nav-item" data-page="settings"><i data-lucide="settings"></i><span>系统设置</span></button>
+      </nav>
+      <div class="sidebar-status"><span class="live-dot"></span><div><strong>服务运行正常</strong><small>最后检查 13:24</small></div><i data-lucide="chevron-right"></i></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuBtn" title="菜单"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>运营中心</span><i data-lucide="chevron-right"></i><strong id="pageTitle">工作台</strong></div>
+        <div class="top-actions">
+          <div class="view-switch"><button class="active" data-view="admin"><i data-lucide="monitor"></i>运营后台</button><button data-view="player"><i data-lucide="smartphone"></i>打手端</button></div>
+          <button class="icon-btn" title="搜索"><i data-lucide="search"></i></button>
+          <button class="icon-btn notification" title="通知"><i data-lucide="bell"></i><span>4</span></button>
+          <div class="profile"><div class="avatar">施</div><div><strong>施总</strong><small>运营主管</small></div><i data-lucide="chevron-down"></i></div>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="page-head"><div><p class="eyebrow">2026年7月12日 · 星期日</p><h1>下午好，施总</h1><p>当前有 <strong>7 笔订单</strong> 需要关注，其中 2 笔即将超时。</p></div><div class="head-actions"><button class="btn secondary"><i data-lucide="download"></i>导出日报</button><button class="btn primary" id="newOrderBtn"><i data-lucide="plus"></i>新建订单</button></div></div>
+        <div class="alert-strip"><i data-lucide="triangle-alert"></i><div><strong>2 笔订单将在 15 分钟内超时</strong><span>建议立即指派空闲打手，避免影响准时履约率。</span></div><button data-page-jump="orders">立即处理<i data-lucide="arrow-right"></i></button></div>
+        <div class="metrics">
+          <article><div class="metric-top"><span>今日订单</span><i class="blue" data-lucide="clipboard-list"></i></div><strong>156</strong><p><b class="up">↑ 12.5%</b> 较昨日</p></article>
+          <article><div class="metric-top"><span>服务中</span><i class="green" data-lucide="headphones"></i></div><strong>28</strong><p><b>17.9%</b> 当前占比</p></article>
+          <article><div class="metric-top"><span>在线打手</span><i class="cyan" data-lucide="users"></i></div><strong>42<small> / 68</small></strong><p><b class="up">↑ 6 人</b> 较昨日</p></article>
+          <article><div class="metric-top"><span>今日实收</span><i class="amber" data-lucide="circle-dollar-sign"></i></div><strong>¥12,800</strong><p><b class="up">↑ 8.2%</b> 较昨日</p></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel trend-panel"><div class="panel-head"><div><h2>订单趋势</h2><p>近 7 日订单量与完成情况</p></div><div class="segmented"><button>订单量</button><button class="active">完成率</button></div></div><div class="chart-wrap"><div class="ylabels"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div><svg class="chart" viewBox="0 0 700 230" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" stop-opacity=".28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs><g class="grid-lines"><line x1="0" y1="10" x2="700" y2="10"/><line x1="0" y1="60" x2="700" y2="60"/><line x1="0" y1="110" x2="700" y2="110"/><line x1="0" y1="160" x2="700" y2="160"/><line x1="0" y1="210" x2="700" y2="210"/></g><path class="area" d="M0,170 C60,160 70,120 120,125 S190,145 230,112 S310,75 350,91 S440,135 470,92 S550,47 590,65 S650,80 700,34 L700,210 L0,210Z"/><path class="line" d="M0,170 C60,160 70,120 120,125 S190,145 230,112 S310,75 350,91 S440,135 470,92 S550,47 590,65 S650,80 700,34"/><circle cx="700" cy="34" r="5"/></svg><div class="xlabels"><span>07/06</span><span>07/07</span><span>07/08</span><span>07/09</span><span>07/10</span><span>07/11</span><span>今天</span></div></div></article>
+          <article class="panel task-panel"><div class="panel-head"><div><h2>待处理事项</h2><p>按紧急程度排序</p></div><button class="link-btn">查看全部</button></div><div class="task-list"><div><span class="task-icon urgent"><i data-lucide="timer"></i></span><div><strong>待抢单超时预警</strong><p>2 笔订单剩余不足 15 分钟</p></div><em>立即处理</em></div><div><span class="task-icon warning"><i data-lucide="badge-alert"></i></span><div><strong>打手资料待审核</strong><p>5 份认证资料等待审核</p></div><em>去审核</em></div><div><span class="task-icon blue"><i data-lucide="receipt-text"></i></span><div><strong>提现申请待复核</strong><p>8 笔，共计 ¥3,460</p></div><em>去复核</em></div><div><span class="task-icon purple"><i data-lucide="message-circle-warning"></i></span><div><strong>投诉工单待跟进</strong><p>1 笔已超过首次响应时限</p></div><em>去处理</em></div></div></article>
+        </div>
+        <article class="panel order-panel"><div class="panel-head"><div><h2>实时订单</h2><p>最近更新的订单动态</p></div><button class="link-btn" data-page-jump="orders">进入订单中心<i data-lucide="arrow-right"></i></button></div><div class="table-scroll"><table><thead><tr><th>订单编号</th><th>服务内容</th><th>客户</th><th>服务时间</th><th>金额</th><th>绑定打手</th><th>状态</th><th></th></tr></thead><tbody id="dashboardOrders"></tbody></table></div></article>
+      </section>
+
+      <section class="page" id="ordersPage">
+        <div class="page-head compact"><div><p class="eyebrow">ORDER CENTER</p><h1>订单管理</h1><p>统一管理订单发布、履约、异常与售后。</p></div><div class="head-actions"><button class="btn secondary"><i data-lucide="upload"></i>批量导入</button><button class="btn primary" id="newOrderBtn2"><i data-lucide="plus"></i>新建订单</button></div></div>
+        <div class="status-tabs"><button class="active">全部 <span>156</span></button><button>待抢单 <span>12</span></button><button>待服务 <span>18</span></button><button>服务中 <span>28</span></button><button>异常中 <span class="red-count">2</span></button><button>已完成 <span>96</span></button></div>
+        <article class="panel filter-panel"><div class="search-box"><i data-lucide="search"></i><input id="orderSearch" placeholder="搜索订单号、客户或打手"></div><button class="filter-btn"><i data-lucide="calendar-days"></i>今天<i data-lucide="chevron-down"></i></button><button class="filter-btn"><i data-lucide="gamepad-2"></i>全部模式<i data-lucide="chevron-down"></i></button><button class="filter-btn"><i data-lucide="sliders-horizontal"></i>更多筛选</button><span class="filter-result">共 156 条</span></article>
+        <article class="panel"><div class="table-scroll"><table class="full-table"><thead><tr><th><input type="checkbox"></th><th>订单编号</th><th>服务内容</th><th>客户</th><th>计划时间</th><th>订单金额</th><th>绑定打手</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead><tbody id="allOrders"></tbody></table></div><div class="pagination"><span>已选择 0 项</span><div><button disabled><i data-lucide="chevron-left"></i></button><button class="active">1</button><button>2</button><button>3</button><span>...</span><button>16</button><button><i data-lucide="chevron-right"></i></button></div></div></article>
+      </section>
+
+      <section class="page placeholder-page" id="placeholderPage"><div id="moduleContent"></div></section>
+    </main>
+  </div>
+
+  <div class="player-view" id="playerView">
+    <div class="player-pc" id="playerPc"><aside class="player-pc-nav"><div class="player-brand"><span>D</span><strong>DELTA OPS</strong></div><div class="player-user"><div class="avatar">夜</div><div><strong>夜航星</strong><small>高级陪玩 · 在线</small></div><i data-lucide="chevron-down"></i></div><nav><button class="active"><i data-lucide="layout-dashboard"></i>工作台</button><button><i data-lucide="radio-tower"></i>抢单大厅<em>8</em></button><button><i data-lucide="clipboard-list"></i>我的订单</button><button><i data-lucide="message-square"></i>消息中心<b></b></button><button><i data-lucide="wallet-cards"></i>收益中心</button><button><i data-lucide="user-round"></i>个人资料</button></nav><div class="pc-online"><span class="live-dot"></span><div><strong>接单状态</strong><small>当前可接单</small></div><i data-lucide="chevron-right"></i></div></aside><div class="player-pc-main"><header class="pc-top"><div><span>打手工作台</span><strong>今天，7月12日</strong></div><div><button class="icon-btn"><i data-lucide="search"></i></button><button class="icon-btn notification"><i data-lucide="bell"></i><span>2</span></button><button class="pc-help"><i data-lucide="help-circle"></i>帮助中心</button></div></header><div class="pc-content"><div class="pc-welcome"><div><p>Sunday, July 12</p><h1>下午好，夜航星</h1><span>准备好迎接今天的订单了吗？</span></div><div class="pc-date"><i data-lucide="calendar-days"></i><strong>今日排班</strong><small>13:00 - 22:00</small></div></div><div class="pc-metrics"><article><span>今日收益</span><strong>¥420.00</strong><p class="up">↑ 18.5% <em>较昨日</em></p><i data-lucide="circle-dollar-sign"></i></article><article><span>完成订单</span><strong>6 <small>/ 8</small></strong><p>本月累计 86 单</p><i data-lucide="clipboard-check"></i></article><article><span>服务评分</span><strong>4.9 <small>/ 5.0</small></strong><p class="up">↑ 0.2 <em>较上月</em></p><i data-lucide="star"></i></article><article><span>可提现余额</span><strong>¥1,280</strong><p>待结算 ¥180</p><i data-lucide="wallet-cards"></i></article></div><div class="pc-columns"><article class="pc-panel"><div class="pc-panel-head"><div><h2>待办订单</h2><p>你有 2 笔订单需要关注</p></div><button>查看全部 <i data-lucide="arrow-right"></i></button></div><div class="pc-order"><span class="mode-icon"><i data-lucide="crosshair"></i></span><div><strong>烽火地带 · 机密行动</strong><p>#DO20260712086 · 今天 14:00 - 16:00</p><div><span class="status orange">待服务</span><span class="pc-tag">高匹配订单</span></div></div><button class="outline-action">查看详情</button></div><div class="pc-order"><span class="mode-icon"><i data-lucide="crosshair"></i></span><div><strong>全面战场 · 排位陪玩</strong><p>#DO20260712079 · 今天 18:30 - 20:30</p><div><span class="status blue">已确认</span><span class="pc-tag">固定客户</span></div></div><button class="outline-action">查看详情</button></div></article><article class="pc-panel"><div class="pc-panel-head"><div><h2>收益趋势</h2><p>近 7 日收益</p></div><button>明细 <i data-lucide="arrow-right"></i></button></div><div class="income-total"><strong>¥2,680</strong><span>本周总收益</span></div><svg class="pc-chart" viewBox="0 0 500 140" preserveAspectRatio="none"><defs><linearGradient id="pcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8cff" stop-opacity=".25"/><stop offset="1" stop-color="#4f8cff" stop-opacity="0"/></linearGradient></defs><path d="M0,105 C35,110 55,80 95,88 S145,90 175,55 S235,75 270,60 S320,28 360,48 S420,38 500,12 L500,140 L0,140Z" fill="url(#pcArea)"/><path d="M0,105 C35,110 55,80 95,88 S145,90 175,55 S235,75 270,60 S320,28 360,48 S420,38 500,12" fill="none" stroke="#4f8cff" stroke-width="3"/></svg><div class="pc-xlabels"><span>07/06</span><span>07/08</span><span>07/10</span><span>今天</span></div></article></div></div></div></div>
+    <div class="phone-shell">
+      <div class="phone-status"><span>13:24</span><div><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></div></div>
+      <div class="mobile-screen active" id="mobileHome">
+        <header class="mobile-head"><div><p>下午好</p><h1>夜航星 <span class="online-pill">在线</span></h1></div><button><i data-lucide="bell"></i><b></b></button></header>
+        <div class="player-hero"><div><span>今日预计收益</span><strong>¥ 420.00</strong><p>已完成 6 单 · 待结算 ¥180</p></div><button><i data-lucide="eye"></i></button></div>
+        <div class="mobile-stats"><div><strong>6</strong><span>今日订单</span></div><div><strong>98%</strong><span>完成率</span></div><div><strong>4.9</strong><span>服务评分</span></div></div>
+        <div class="mobile-section-title"><div><h2>待办事项</h2><span>2</span></div><button>全部</button></div>
+        <div class="next-order"><div class="next-top"><span class="mode-icon"><i data-lucide="crosshair"></i></span><div><strong>烽火地带 · 机密行动</strong><p>订单 #DO20260712086</p></div><span class="status orange">待服务</span></div><div class="order-time"><i data-lucide="clock-3"></i><div><span>今天 14:00</span><small>距离开始还有 36 分钟</small></div></div><button id="viewOrderBtn">查看订单详情<i data-lucide="chevron-right"></i></button></div>
+        <div class="mobile-section-title"><div><h2>推荐订单</h2><span>8</span></div><button data-mobile-tab="pool">更多</button></div>
+        <div class="recommend-card"><div><span class="tag">高匹配</span><span class="price">¥80<small>/小时</small></span></div><h3>全面战场 · 排位陪玩</h3><p><i data-lucide="clock"></i>今天 15:30 · 预计 2 小时</p><p><i data-lucide="badge-check"></i>要求：钻石段位以上 · 可语音</p><button class="grab-btn">立即抢单</button></div>
+      </div>
+      <div class="mobile-screen" id="mobilePool"><header class="mobile-title"><h1>抢单大厅</h1><button><i data-lucide="sliders-horizontal"></i></button></header><div class="pool-filter"><button class="active">推荐</button><button>最新</button><button>价格最高</button></div><div id="mobileOrderCards"></div></div>
+      <div class="mobile-screen order-detail" id="mobileDetail"><header class="mobile-title"><button id="backHome"><i data-lucide="arrow-left"></i></button><h1>订单详情</h1><button><i data-lucide="more-horizontal"></i></button></header><div class="detail-status"><span class="mode-icon large"><i data-lucide="crosshair"></i></span><div><span>当前状态</span><strong>待开始服务</strong><p>请提前进入游戏做好准备</p></div></div><div class="detail-block"><h3>服务信息</h3><dl><div><dt>游戏模式</dt><dd>烽火地带 · 机密行动</dd></div><div><dt>服务时间</dt><dd>今天 14:00 - 16:00</dd></div><div><dt>服务时长</dt><dd>2 小时</dd></div><div><dt>我的收益</dt><dd class="money">¥136.00</dd></div></dl></div><div class="detail-block"><h3>客户要求</h3><div class="request-note">熟悉航天基地地图，以搜集高价值物资为主；全程可语音沟通，不压力战绩。</div><div class="tags"><span>航天基地</span><span>可语音</span><span>稳健打法</span></div></div><div class="contact-row"><div class="avatar customer">周</div><div><strong>客户 · 周先生</strong><p>已合作 3 次 · 信用良好</p></div><button><i data-lucide="message-circle"></i></button></div><div class="detail-actions"><button class="secondary"><i data-lucide="triangle-alert"></i>上报异常</button><button class="primary" id="startService">开始服务</button></div></div>
+      <nav class="mobile-nav"><button class="active" data-mobile-tab="home"><i data-lucide="house"></i><span>首页</span></button><button data-mobile-tab="pool"><i data-lucide="radio-tower"></i><span>抢单</span></button><button data-mobile-tab="orders"><i data-lucide="clipboard-list"></i><span>订单</span><b></b></button><button data-mobile-tab="chat"><i data-lucide="message-square"></i><span>消息</span></button><button data-mobile-tab="mine"><i data-lucide="user-round"></i><span>我的</span></button></nav>
+    </div>
+    <aside class="device-notes"><button class="back-admin" data-view="admin"><i data-lucide="arrow-left"></i>返回运营后台</button><div><span>PLAYER APP</span><h2>打手移动端</h2><p>围绕抢单、履约和收益设计的移动工作台。界面针对单手操作优化，关键状态在首屏即可识别。</p></div><div class="note-list"><div><i data-lucide="zap"></i><span><strong>实时抢单反馈</strong><small>条件校验、并发冲突和倒计时反馈完整</small></span></div><div><i data-lucide="route"></i><span><strong>清晰履约路径</strong><small>待服务、服务中、验收与异常状态明确</small></span></div><div><i data-lucide="badge-dollar-sign"></i><span><strong>透明收益账单</strong><small>每笔收益与待结算金额均可追溯</small></span></div></div></aside>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal"><div class="modal"><div class="modal-head"><div><h2>新建订单</h2><p>录入客户需求并发布至抢单池</p></div><button class="icon-btn" id="closeModal"><i data-lucide="x"></i></button></div><form id="orderForm"><div class="form-grid"><label>客户称呼<input required placeholder="例如：周先生"></label><label>联系方式<input required placeholder="请输入手机号"></label><label>游戏模式<select><option>烽火地带 · 机密行动</option><option>全面战场 · 排位陪玩</option><option>烽火地带 · 常规行动</option></select></label><label>服务时间<input type="datetime-local" required></label><label>服务时长<select><option>1 小时</option><option selected>2 小时</option><option>3 小时</option></select></label><label>订单金额<input type="number" value="160" required></label><label class="span-2">服务要求<textarea placeholder="请输入段位、地图、语音等要求"></textarea></label></div><div class="modal-actions"><button type="button" class="btn secondary" id="cancelModal">取消</button><button type="submit" class="btn primary">创建并发布</button></div></form></div></div>
+  <div class="toast" id="toast"><i data-lucide="circle-check"></i><span>操作成功</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
